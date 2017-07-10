@@ -7,13 +7,13 @@ For the sake of demo we are used Ubuntu 16.04 LiveCD (as the base system) just t
 To see how it is done, please check out this video: https://www.youtube.com/watch?v=knA0NS9tWsY
 
 Simple steps are required from the user who started Ubuntu LiveCD and wants to build Bitscout:
-1. Install git:
+1. Install git:<br/>
 `$ sudo apt install git`
-2. Fetch the project files from Github:
+2. Fetch the project files from Github:<br/>
 `$ git clone https://github.com/vitaly-kamluk/bitscout`
-3. Start the builder
+3. Start the builder<br/>
 `$ cd bitscout
 $ ./automake.sh`
 4. Choose build size and answer the basic questions about VPN. Wait for the build process to complete.
-5. Find your freshly built ISO file in the same directory:
+5. Find your freshly built ISO file in the same directory:<br/>
 `$ ls -la`
