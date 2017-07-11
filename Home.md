@@ -13,8 +13,8 @@ Simple steps are required from the user who started Ubuntu LiveCD and wants to b
 2. Fetch the project files from Github:<br/>
 `$ git clone https://github.com/vitaly-kamluk/bitscout`
 3. Start the builder<br/>
-`$ cd bitscout
-$ ./automake.sh`
+`$ cd bitscout`<br/>
+`$ ./automake.sh`
 4. Choose build size and answer the basic questions about VPN. Wait for the build process to complete.
 5. Find your freshly built ISO file in the same directory:<br/>
 `$ ls -la`
