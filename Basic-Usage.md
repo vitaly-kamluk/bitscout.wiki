@@ -9,6 +9,9 @@ Once you have Ubuntu running, start a terminal and follow the instructions below
 `$ cd bitscout`  
 `$ ./automake.sh`  
 The process will ask you basic questions regarding designated size of image, custom kernel and VPN settings. When the process is finished you shall find a freshly generated ISO file in current directory.  
+  
+If you are unsure if you are doing it right, watch this video of the build process:  
+https://www.youtube.com/watch?v=knA0NS9tWsY
 
 Note:  
 The ISO creation may take from 20 minutes to several hours depending on your internet bandwidth, preferences set in the beginning of the process and computing power of your PC.  
