@@ -10,3 +10,9 @@ A computer system which was started from Bitscout removable media.
 A virtual system running on host system using unprivileged LXC container.  
 1. **Disk Mapping**  
 An operation to attach disk(block) device from the host system to the guest container. After this operation the disk can be accessed by the expert.  
+1. **Privileged Operation**  
+This is relevant to the guest container only. A system command or operation which is initiated on the guest container but is executed with elevated privileges on the host.  
+1. **Filesystem Mounting**  
+Attaching filesystem contents with underlying directories and files to a local directory.  
+1. **Filesystem Privileged Mounting**  
+Same as Filesystem Mounting but using privileged mount command (mount.priv).  
