@@ -16,3 +16,18 @@ https://www.youtube.com/watch?v=knA0NS9tWsY
 Note:  
 The ISO creation may take from 20 minutes to several hours depending on your internet bandwidth, preferences set in the beginning of the process and computing power of your PC.  
 If you want just to play with Bitscout or use for quick research, we suggest to build medium size ISO without custom kernel compilation. This shall save you time for building while including some essential tools in the system. However, if you need to use Bitscout for real world forensics, we strongly recommend to use custom kernel at least (may increase ISO creation time for 3 hours on a single core CPU). Custom kernel includes kernel write-blocker patches to avoid accidental or unintended disk modification (for more information see https://github.com/msuhanov/Linux-write-blocker).  
+  
+# Setting Up Your Bitscout Server #
+To use Bitscout remotely you need to have own server to run VPN service. There are no formal requirement for the base OS of the server as long as it can run OpenVPN. You can use free opensource Linux system for this (i.e. Ubuntu server, see https://www.ubuntu.com/download/server).  
+  
+The following instructions assume that you are running Debian-based Linux server such as Ununtu server.  
+  
+## Setup OpenVPN ##  
+1. Install openvpn package  
+`$ sudo apt-get install openvpn`  
+2. Copy your OpenVPN config and keys from Bitscout build machine (bitscout/exports/etc/openvpn/) to /etc/openvpn/.  
+3. Start OpenVPN instance  
+`$ sudo systemctl start openvpn@scout.service`  
+  
+For more information or troubleshooting, please see official OpenVPN HowTo at https://openvpn.net/index.php/open-source/documentation/howto.html
+
