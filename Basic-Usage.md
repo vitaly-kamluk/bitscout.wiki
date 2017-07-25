@@ -25,9 +25,18 @@ The following instructions assume that you are running Debian-based Linux server
 ## Setup OpenVPN ##  
 1. Install openvpn package  
 `$ sudo apt-get install openvpn`  
-2. Copy your OpenVPN config and keys from Bitscout build machine (bitscout/exports/etc/openvpn/) to /etc/openvpn/.  
-3. Start OpenVPN instance  
+1. Copy your OpenVPN config and keys from Bitscout build machine (bitscout/exports/etc/openvpn/) to /etc/openvpn/.  
+1. Start OpenVPN instance  
 `$ sudo systemctl start openvpn@scout.service`  
   
-For more information or troubleshooting, please see official OpenVPN HowTo at https://openvpn.net/index.php/open-source/documentation/howto.html
+For more information or troubleshooting, please see official OpenVPN HowTo at  
+https://openvpn.net/index.php/open-source/documentation/howto.html. 
+  
+## Setup Chat Server ##  
+As far as Bitscout suggests remote cooperation of 2+ users it makes sense to use simple chat to coordinate actions. We suggest to use lightweight IRC communication for that.  
+1. Install IRC service  
+`$ sudo apt-get install ngircd`  
+1. Copy ngircd.conf file from Bitscout build machine (bitscout/exports/etc/irc/ngircd.conf)  
+1. Start IRC service  
+`$ sudo systemctl start ngircd.service`  
 
