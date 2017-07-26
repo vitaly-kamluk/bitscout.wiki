@@ -11,7 +11,7 @@ Simple steps are required from the user who started Ubuntu LiveCD and wants to b
 1. Install git:<br/>
 `$ sudo apt install git`
 2. Fetch the project files from Github:<br/>
-`$ git clone https://github.com/vitaly-kamluk/bitscout`
+`$ git clone --recursive https://github.com/vitaly-kamluk/bitscout`
 3. Start the builder<br/>
 `$ cd bitscout`<br/>
 `$ ./automake.sh`
