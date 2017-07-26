@@ -4,7 +4,7 @@ Once you have Ubuntu running, start a terminal and follow the instructions below
 1. Install git  
 `$ sudo apt-get install git`
 1. Download project from Github  
-`$ git clone https://github.com/vitaly-kamluk/bitscout`  
+`$ git clone --recursive https://github.com/vitaly-kamluk/bitscout`  
 1. Enter project directory and start build process  
 `$ cd bitscout`  
 `$ ./automake.sh`  
@@ -51,9 +51,13 @@ As far as Bitscout suggests remote cooperation of 2+ users it makes sense to use
 To start Bitscout you must change your system boot order to enable booting from removable media (CD-Rom or USB). If the media with Bitscout is supported you shall see Bitscout boot menu. It will automatically boot in normal mode in 10 seconds if no keys are pressed.  
   
 ## Bitscout Management Tool ##  
-If Bitscout started successfully it opens Text UI management tool on the console. We don't use any GUI tools and graphical server on purpose: there are plenty of text mode tools for all forensic procedures and exluding GUI makes the system compact, fast and optimal in memory and CPU usage.  
-Bitscout Management Tool is designed for intuitive usage by common users. It consists of menus and submenus ehich can be navigated using keyboard arrow and Enter keys.  
+When Bitscout is started successfully it runs the management tool. There is no GUI on purpose for the sake of speed, low memory usage and compact size.  
+Bitscout Management Tool is simple tool (well, definitely simpler than a command line) which shall help a regular PC user to do basic system configuration and assist the expert. The tool consists of menus and submenus which can be navigated using keyboard arrows and Enter keys.  
 
 ### Network Configuration ###  
-In most of cases Bitscout doesn't require configuration as everything is automated to provide remote expert with access to the guest container. However, if the system owner uses static IPs instead of DHCP, it has to be set in Network Settings -> Static IP -> eth0.  
-If internet access requires proxy eith authentication it can be set in Network Settings -> HTTP Proxy or Network Settings -> Socks Proxy.  
+In most of the cases Bitscout doesn't require any configuration, because everything is automated to provide remote expert with access to the guest container. However, if the system owner uses static IP instead of DHCP, it has to be set manually in *Network Settings -> Static IP -> eth0*.  
+If internet access requires proxy with authentication it can be set in *Network Settings -> HTTP Proxy* or *Network Settings -> Socks Proxy*.  
+
+### Disk Operations ###  
+By default Bitscout shall treat all disk drives as read-only media and no disks are made available within the expert's container. However, to get the remote analysis started disks have to be mapped from the host to the container. This is done via *Disk -> Map menu*. To view current disk drives and the list of existing mappings use menu *Disk -> View*. After the disk is analyzed it can be unmapped via Disk -> Unmap.  
+While some filesystems, such as Windows NTFS can be mounted with userspace filesystem driver (FUSE), others may require kernel-mode driver and privileged mount operation which is available only to power-users. As far as expert's container is running under unprivileged user (with simulated root in it) it's not possible to mount such filesystems. To resolve this problem a temporary escalation of privilege is required. The expert can use alternative command "mount.priv" (instead of mount) to request privileged mount operation. While such request are carefully controlled, logged and parameters are sanitized, it may be a critical to overall system security. This is why such operations shall be supervised and this feature is disabled by default. It is recommended to keep it disabled at all time when it's not supervised. To enable/disable this feature use *Disk -> Privileged*
