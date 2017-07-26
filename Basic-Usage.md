@@ -46,3 +46,14 @@ As far as Bitscout suggests remote cooperation of 2+ users it makes sense to use
 1. Start IRC service  
 `$ sudo systemctl start ngircd.service`  
 
+# Using Bitscout #  
+## Startup Process ##  
+To start Bitscout you must change your system boot order to enable booting from removable media (CD-Rom or USB). If the media with Bitscout is supported you shall see Bitscout boot menu. It will automatically boot in normal mode in 10 seconds if no keys are pressed.  
+  
+## Bitscout Management Tool ##  
+If Bitscout started successfully it opens Text UI management tool on the console. We don't use any GUI tools and graphical server on purpose: there are plenty of text mode tools for all forensic procedures and exluding GUI makes the system compact, fast and optimal in memory and CPU usage.  
+Bitscout Management Tool is designed for intuitive usage by common users. It consists of menus and submenus ehich can be navigated using keyboard arrow and Enter keys.  
+
+### Network Configuration ###  
+In most of cases Bitscout doesn't require configuration as everything is automated to provide remote expert with access to the guest container. However, if the system owner uses static IPs instead of DHCP, it has to be set in Network Settings -> Static IP -> eth0.  
+If internet access requires proxy eith authentication it can be set in Network Settings -> HTTP Proxy or Network Settings -> Socks Proxy.  
