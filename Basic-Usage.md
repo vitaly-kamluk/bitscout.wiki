@@ -77,7 +77,7 @@ Bitscout let's the system owner monitor basic system status and remote terminal 
 Bitscout comes with an IRC client which is a console chat application called **irssi**. It is preconfigured to connect to the expert's private IRC server via VPN link. The owner can enter chat room by navigating to **Chat** menu in the management tool. To quit from IRC client and get back to the management tool type **/quit** and press Enter in irssi.  
 
 ### Other Features ###  
-Bitscout provides no restriction to the system owner to use any features of Linux OS or any software (open source or own proprietary software). If the owner is experienced in Linux commandline Bitscout can be managed via shell. There are two menu items for this. **Container Shell** is used to start a shell as root inside the guest container, while **Shell** gives the owner a chance to work as root on the host system.
+Bitscout provides no restriction to the system owner to use any features of Linux OS or any software (open source or own proprietary software). If the owner is experienced in Linux commandline Bitscout can be managed via shell. There are two menu items for this. **Container Shell** is used to start a shell as root inside the guest container, while **Shell** provides the owner a way to work as root on the host system.
 
 ## The Expert's Environment ##  
 The expert works within unlrivileged Linux container environment on Bitscout. This creates constraints and introduces even some complications comparing to a normal physical host. While expert can run as root within the container this is a virtual root. Below is a short list of things an expert can and cannot do, which is enforced by software constraints.  
