@@ -1,3 +1,6 @@
+# Prerequisites #  
+If you are new to Bitscout concept, make sure you go through the Glossary to understand some of the terms used below.  
+
 # Preparing Bitscout ISO File #  
 To generate new ISO file you will need Ubuntu system (tested on Ubuntu 16.04). If you are running on MacOS X or Windows, you can boot from Ubuntu Live CD instead (download at https://www.ubuntu.com/download/desktop) or install it on a virtual machine.  
 Once you have Ubuntu running, start a terminal and follow the instructions below:  
@@ -49,6 +52,9 @@ As far as Bitscout suggests remote cooperation of 2+ users it makes sense to use
 # Using Bitscout #  
 ## Startup Process ##  
 To start Bitscout you must change your system boot order to enable booting from removable media (CD-Rom or USB). If the media with Bitscout is supported you shall see Bitscout boot menu. It will automatically boot in normal mode in 10 seconds if no keys are pressed.  
+
+## Bitscout User Credentials ##  
+Bitscout doesn't set any passwords for local user called *user* both in container and the host. The isolation of environment and remote access based on SSH keys and VPN certificates removes the need to use passwords. So the *user* password for sudo operations is empty.
   
 ## Bitscout Management Tool ##  
 When Bitscout is started successfully it runs the management tool. There is no GUI on purpose for the sake of speed, low memory usage and compact size.  
@@ -65,4 +71,10 @@ By default Bitscout shall treat all disk drives as read-only media and no disks 
 While some filesystems, such as Windows NTFS can be mounted with userspace filesystem driver (FUSE), others may require kernel-mode driver and privileged mount operation which is available only to power-users. As far as expert's container is running under unprivileged user (with simulated root in it) it's not possible to mount such filesystems. To resolve this problem a temporary escalation of privilege is required. The expert can use alternative command **mount.priv** (instead of mount) to request privileged mount operation. While such request are carefully controlled, logged and parameters are sanitized, it may be a critical to overall system security. This is why such operations shall be supervised and this feature is disabled by default. It is recommended to keep it disabled at all time when it's not supervised. To enable/disable this feature use **Disk -> Privileged Mode**.  
   
 ### Status Monitoring ###  
-Bitscout let's the system owner monitor basic system status and remote terminal sessions via **Status** menu. Once a new user connects via SSH a new window will be created to track that session live. The status monitoring script runs inside tmux session. To close this session and return to the main menu, the owner can close all opened windows by pressing Ctrl+C or use tmux hotkey to detach from current session (Ctrl+b d). For more information on tmux commands, please refer to the official manual (see https://github.com/tmux/tmux/wiki).  
+Bitscout let's the system owner monitor basic system status and remote terminal sessions via **Status** menu. Once a new user connects via SSH a new window will be created to track that session live. The status monitoring script runs inside tmux session. To close this session and return to the main menu, the owner can close all opened windows by pressing Ctrl+C or use tmux hotkey to detach from current session (Ctrl+b d). For more information on tmux commands, please refer to the official manual (see https://github.com/tmux/tmux/wiki).
+
+### Chat ###  
+Bitscout comes with an IRC client which is a console chat application called **irssi**. It is preconfigured to connect to the expert's private IRC server via VPN link. The owner can enter chat room by navigating to **Chat** menu in the management tool. To quit from IRC client and get back to the management tool type **/quit** and press Enter in irssi.  
+
+### Other Features ###  
+Bitscout provides no restriction to the system owner to use any features of Linux OS or any software (open source or own proprietary software). If the owner is experienced in Linux commandline Bitscout can be managed via shell. There are two menu items for this. **Container Shell** is used to start a shell as root inside the guest container, while **Shell** gives the owner a chance to work as root on the host system.
