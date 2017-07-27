@@ -78,3 +78,40 @@ Bitscout comes with an IRC client which is a console chat application called **i
 
 ### Other Features ###  
 Bitscout provides no restriction to the system owner to use any features of Linux OS or any software (open source or own proprietary software). If the owner is experienced in Linux commandline Bitscout can be managed via shell. There are two menu items for this. **Container Shell** is used to start a shell as root inside the guest container, while **Shell** gives the owner a chance to work as root on the host system.
+
+## The Expert's Environment ##  
+The expert works within unlrivileged Linux container environment on Bitscout. This creates constraints and introduces even some complications comparing to a normal physical host. While expert can run as root within the container this is a virtual root. Below is a short list of things an expert can and cannot do, which is enforced by software constraints.  
+### The Expert Can Do ###  
+1. Change software configuration and install additional software.  
+1. List attached physical drives and view basic properties (such as size, partition names).  
+1. Mount/unmount filesystems (using fuse fs driver or using privileged commands such as **mount.priv** and **umount.priv**).  
+1. List kernel modules
+1. Download/upload files from/to the system.
+
+### The Expert Can Not Do ###  
+1. Load/unload kernel modules.  
+1. Mount/unmount filesystems using kernel modules without owner's permission.  
+1. Change host system configuration or install any software on it.
+1. Download/upload/access any files on the host.  
+1. Poweroff or reset the host system.  
+
+### Accessing Disk Devices ###
+If the owner authorised certain devices for analysis or read-write usage, they will be attached to loop devices inside the container and appear as one of the following paths.
+Read-only mappings:  
+`/dev/host/evidence0`  
+`/dev/host/evidence1`  
+`/dev/host/evidence2`  
+`...`  
+
+Read-write mappings:  
+`/dev/host/storage0`  
+`/dev/host/storage1`  
+`/dev/host/storage2`  
+`...`  
+  
+The exact name of the device depends on the owner's choice in the management tool (**Disk -> Map**).  
+
+### Privileged Mounting ###
+To use privileged mount command simply try running **mount.priv** instead of regular mount command. If you see a message saying that privileged operations were not enabled, you have to ask the owner to temporarily enable privileged mode via Bitscout management tool and **Disk -> Privileged Mode -> Enable** menu. Please note, that mount.priv supports only limited authorized set of local filesystems. Using automatic filesystem detection is not allowed amd you must specify type of the filesystem to mount. Similarly, you must use read-only option to mount evidence disks accessible in read-only mode of operation will fail with error. Below is an example of mounting ext4 filesystem in readonly mode:  
+`# mount.priv -t ext4 -o ro /dev/host/evidence0 /mnt/evidence0`  
+Similarly there is **umount.priv** that is used to unmount filesystems.
