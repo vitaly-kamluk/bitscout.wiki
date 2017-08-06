@@ -49,7 +49,7 @@ As far as Bitscout suggests remote cooperation of 2+ users it makes sense to use
 1. Start IRC service  
 `$ sudo systemctl start ngircd.service`  
 
-# Using Bitscout #  
+# Bitscout Components #  
 ## Startup Process ##  
 To start Bitscout you must change your system boot order to enable booting from removable media (CD-Rom or USB). If the media with Bitscout is supported you shall see Bitscout boot menu. It will automatically boot in normal mode in 10 seconds if no keys are pressed.  
 
@@ -77,8 +77,8 @@ Bitscout let's the system owner monitor basic system status and remote terminal 
 Bitscout comes with an IRC client which is a console chat application called **irssi**. It is preconfigured to connect to the expert's private IRC server via VPN link. The owner can enter chat room by navigating to **Chat** menu in the management tool. To quit from IRC client and get back to the management tool type **/quit** and press Enter in irssi.  
 
 ### Other Features ###  
-Bitscout provides no restriction to the system owner to use any features of Linux OS or any software (open source or own proprietary software). If the owner is experienced in Linux commandline Bitscout can be managed via shell. There are two menu items for this. **Container Shell** is used to start a shell as root inside the guest container, while **Shell** provides the owner a way to work as root on the host system.
-
+Bitscout provides no restriction to the system owner to use any features of Linux OS or any software (open source or own proprietary software). If the owner is experienced in Linux commandline Bitscout can be managed via shell. There are two menu items for this. **Container Shell** is used to start a shell as root inside the guest container, while **Shell** provides the owner a way to work as root on the host system.  
+Both guest container and the host systems can be extended by installing additional software from repositories. Please note that all index files were removed to reduce the ISO file size, so make sure you run `$ sudo apt update` before installing additional packages (`$ sudo apt install pkgname`).  
 ## The Expert's Environment ##  
 The expert works within unlrivileged Linux container environment on Bitscout. This creates constraints and introduces even some complications comparing to a normal physical host. While expert can run as root within the container this is a virtual root. Below is a short list of things an expert can and cannot do, which is enforced by software constraints.  
 ### The Expert Can Do ###  
@@ -115,3 +115,20 @@ The exact name of the device depends on the owner's choice in the management too
 To use privileged mount command simply try running **mount.priv** instead of regular mount command. If you see a message saying that privileged operations were not enabled, you have to ask the owner to temporarily enable privileged mode via Bitscout management tool and **Disk -> Privileged Mode -> Enable** menu. Please note, that mount.priv supports only limited authorized set of local filesystems. Using automatic filesystem detection is not allowed amd you must specify type of the filesystem to mount. Similarly, you must use read-only option to mount evidence disks accessible in read-only mode of operation will fail with error. Below is an example of mounting ext4 filesystem in readonly mode:  
 `# mount.priv -t ext4 -o ro /dev/host/evidence0 /mnt/evidence0`  
 Similarly there is **umount.priv** that is used to unmount filesystems.
+
+# Using Bitscout #  
+## Disk Acquisition ##  
+Below is the description of remote disk image acquisition using Bitscout.  
+### The owner ###  
+1. Maps evidence drive from host to the experts container using Bitscout management tool (see above).
+Lets assume that it was mapped under name of evidence0.  
+1. Attaches output storage device (can be removable USB hdd) to the host system.  
+1. Maps attached output storage partition to writable device on the container. Lets assume it is mapped under name of storage0.  
+### The expert ###  
+1. Mounts attached output drive filesystem on local directory (i.e. /mnt/storage0).
+1. Acquires disk image using dd or it's clone:  
+`# dc3dd if=/dev/host/evidence0 of=/mnt/storage0/image.dd bs=4k hash=md5 log=/mnt/storage0/image.dd.log progress=on`
+1. Unmounts the output filesystem.  
+### The owner ###  
+1. Unmaps evidence0 and storage0.
+1. Disconnects output storage device.
