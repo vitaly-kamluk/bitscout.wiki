@@ -21,3 +21,13 @@ In addition there are two virtual interfaces that are used to communicate with t
 ### Container Interfaces ###
 Container has just one interface (excluding loopback **lo**): **eth0** with IP **10.0.3.2**. This interface is used to communicate with the host system. In fact the host system uses it to forward SSH connections (TCP port 22) from VPN link to the container. 
 
+## Port Forwarding ##
+Default port forwarding is setup via iptables and is located in the following shell script file: **/sbin/host-iptables**. If you want to change it before it is integrated into the root filesystem, change it in your build directory at **./resoruces/sbin/host-iptables**.  
+Currently the following ports are forwarded from VPN IP address (10.1.0.2) to the container (10.0.3.2):  
+tcp port 22 (VPN) => tcp port 22 (container)  
+tcp port 2000 (VPN) => tcp port 2000 (container)  
+tcp port 2001 (VPN) => tcp port 2001 (container)  
+...  
+tcp port 2009 (VPN) => tcp port 2009 (container)  
+  
+The port 22 is used for SSH service, while ports 2000-2009 are reserved for other services, which the expert may use, such as network block device service or anything else.
