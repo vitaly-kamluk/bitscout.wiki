@@ -41,6 +41,30 @@ The following instructions assume that you are running Debian-based Linux server
 For more information or troubleshooting, please see official OpenVPN HowTo at  
 https://openvpn.net/index.php/open-source/documentation/howto.html. 
   
+## Additional OpenVPN Users ##  
+To add more users who can connect to your VPN server, you need to generate certificates for them or use shared certificates.  
+
+### Additional Certificates Generation ###  
+Below is a simple instruction on how to generate a new certificate for the new user, i.e. user named "alice":  
+1. Navigate to your current Bitscout build directory in the terminal.  
+1. Go to EasyRSA directory (if your ISO build was successful):  
+`$ cd ./config/openvpn/easy-rsa`  
+1. Apply EasyRSA settings to current shell environment:  
+`$ . ./vars`  
+1. Create certificate for user "alice":  
+`$ ./build-key alice`  
+1. Navigate to the Bitscout build directory clone the expert's files to alice's own directory:  
+`$ cd ../../../ && cp -r ./exports/expert ./exports/alice`  
+1. Replace the expert's keys inside alice's export directory with the new keys of alice:  
+`$ cp ./config/openvpn/easy-rsa/keys/alice.key ./exports/alice/etc/openvpn/scout/expert.key`  
+`$ cp ./config/openvpn/easy-rsa/keys/alice.crt ./exports/alice/etc/openvpn/scout/expert.crt`  
+1. Share ./exports/alice directory with user alice.  
+
+### Using Shared Certificates ###  
+This solution is not recommended because it may be hard to track which user was connected at specific time. Still in some in-lab experimental environment this can be quick and useful. If you use this scenario, you can share the expert's VPN keys/config with any number of users. All you need to do is to add the following option to your OpenVPN server config on a new line and restart the VPN service:  
+`duplicate-cn`  
+
+
 ## Setup Chat Server ##  
 As far as Bitscout suggests remote cooperation of 2+ users it makes sense to use simple chat to coordinate actions. We suggest to use lightweight IRC communication for that.  
 1. Install IRC service  
