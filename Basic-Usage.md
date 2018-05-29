@@ -2,7 +2,7 @@
 If you are new to Bitscout concept, make sure you go through the Glossary to understand some of the terms used below.  
 
 # Preparing Bitscout ISO File #  
-To generate new ISO file you will need Ubuntu system (tested on Ubuntu 16.04). If you are running on MacOS X or Windows, you can boot from Ubuntu Live CD instead (download at https://www.ubuntu.com/download/desktop) or install it on a virtual machine.  
+To generate new ISO file you will need Ubuntu system (tested on Ubuntu 18.04). If you are running on MacOS X or Windows, you can boot from Ubuntu Live CD instead (download at https://www.ubuntu.com/download/desktop) or install it on a virtual machine.  
 Once you have Ubuntu running, start a terminal and follow the instructions below:  
 1. Install git  
 `$ sudo apt-get install git`
@@ -19,11 +19,16 @@ https://www.youtube.com/watch?v=knA0NS9tWsY
 Note:  
 The ISO creation may take from minutes to several hours depending on your internet bandwidth, preferences set in the beginning of the process and computing power of your PC.  
 If you want just to play with Bitscout or use for quick research, we suggest to build medium size ISO without custom kernel compilation. This shall save you time for building while including some essential tools in the system. However, if you need to use Bitscout for real world forensics, we strongly recommend to use custom kernel at least (may increase ISO creation time for 3 hours on a single core CPU). Custom kernel includes kernel write-blocker patches to avoid accidental or unintended disk modification (for more information see https://github.com/msuhanov/Linux-write-blocker).  
-  
+
+Note 2:
+Bitscout was started on Ubuntu Xenial (16.04) and we still keep that branch in the git repository. Feel free to switch the branch to 16.04 and build an older version. To switch to 16.04 branch, simply run:  
+git checkout -b 16.04 origin/16.04  
+git pull  
+
 # Creating Bootable Media #
 Bitscout ISO file is a hybrid image file, which can be used to create bootable CD or USB drive. Once you have the ISO file you can burn this image on a CD using the same Ubuntu system used for building. You can use simple CD-burning software called Brasero which comes with Ubuntu.  
 If you need to create bootable USB all you need is to run a simple command in the terminal after your ISO file is built:  
-`$ sudo dd if=./bitscout-16.04.iso of=/dev/sdX`  
+`$ sudo dd if=./bitscout-18.04.iso of=/dev/sdX`  
 Where /dev/sdX is your designated USB storage device. Make no mistake when choosing the device name or you can lose data on your harddrive. Bitscout authors take no responsibility for the mistakes you make. To inspect attached disk drives and respective partitions use the following system command: `$ sudo lsblk`.  
   
 # Setting Up Your Bitscout Server #
