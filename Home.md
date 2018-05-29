@@ -7,7 +7,7 @@ Bitscout is and will remain transparent and open-source project with open and re
 # Getting Started #  
 Bitscout ISO can be built on any Debian-based Linux system, including running from a LiveCD. 
 
-For the sake of demo we used Ubuntu 16.04 LiveCD (as the base system) to show that it can be easily done by anyone. Whether you are Mac OS X or Windows user you don't need to install Linux to build Bitscout: fetch and run the builder using Ubuntu LiveCD, save the ISO file to USB drive and use it.
+We tested building process on Ubuntu 18.04. Whether you are Mac OS X or Windows user you don't need to install Linux to build Bitscout: fetch and run the builder using Ubuntu LiveCD, save produced ISO file to USB drive and use it. However, for the long term it's recommended to setup a dedicated Bitscout building VM. This way you can quickly change some settings, add/remove packages without need to run everything from the beginning.
 
 To see how it is done, please check out this video(please note that Bitscout is constantly improved and changed, so your build process may be different): <br/>
 https://www.youtube.com/watch?v=knA0NS9tWsY
