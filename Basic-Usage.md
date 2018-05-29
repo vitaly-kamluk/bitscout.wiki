@@ -22,8 +22,8 @@ If you want just to play with Bitscout or use for quick research, we suggest to 
 
 Note 2:
 Bitscout was started on Ubuntu Xenial (16.04) and we still keep that branch in the git repository. Feel free to switch the branch to 16.04 and build an older version. To switch to 16.04 branch, simply run:  
-git checkout -b 16.04 origin/16.04  
-git pull  
+`git checkout -b 16.04 origin/16.04`  
+`git pull`  
 
 # Creating Bootable Media #
 Bitscout ISO file is a hybrid image file, which can be used to create bootable CD or USB drive. Once you have the ISO file you can burn this image on a CD using the same Ubuntu system used for building. You can use simple CD-burning software called Brasero which comes with Ubuntu.  
